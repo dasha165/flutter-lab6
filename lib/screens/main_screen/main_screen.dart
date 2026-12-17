@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'cubit/main_screen_cubit.dart';
 import 'cubit/main_screen_state.dart';
 import '../history_screen/history_screen_provider.dart';
+import '../dog_screen/dog_screen_provider.dart';
 
 class MainScreen extends StatefulWidget {
   @override
@@ -31,6 +32,19 @@ class _MainScreenState extends State<MainScreen> {
           },
         ),
         title: Text('Лабораторная работа'),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.pets),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DogScreenProvider(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: BlocBuilder<MainScreenCubit, MainScreenState>(
         builder: (context, state) {
